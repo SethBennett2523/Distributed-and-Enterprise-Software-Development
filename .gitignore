@@ -177,6 +177,8 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.venv/
+venv/
 pip-log.txt
 pip-delete-this-directory.txt
 
@@ -188,6 +190,7 @@ pip-delete-this-directory.txt
 personal/
 private/
 secrets/
+workers/credentials.env
 *.key
 *.pem
 *.p12
