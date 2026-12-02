@@ -18,6 +18,6 @@ def load_camunda_environment() -> None:
     ).strip()
     if not rest_address:
         raise RuntimeError(
-            "Set CAMUNDA_REST_ADDRESS"
+            "Set CAMUNDA_REST_ADDRESS in "
             "workers/credentials.env or in the environment."
         )
