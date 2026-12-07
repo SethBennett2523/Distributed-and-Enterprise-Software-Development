@@ -55,13 +55,17 @@ Run from the repository root. Add `CAMUNDA_ENV=local` to use the local Camunda.
 
 | Make | Plain command (any OS) | What it does |
 | --- | --- | --- |
-| `make up` / `make down` | `docker compose -f local/docker-compose.yaml up -d` / `down` | start/stop local Camunda (Operate and Tasklist at <http://localhost:8080>, login `demo`/`demo`) |
+| `make up` / `make down` | `docker compose -f local/docker-compose.yaml up -d` / `down` | start/stop local Camunda and MongoDB (Operate and Tasklist at <http://localhost:8080>, login `demo`/`demo`) |
 | `make deploy` | `python workers/deploy.py` | deploy everything in `processes/` |
 | `make workers` | `python workers/run_workers.py` | run all job workers until Ctrl+C |
 | `make start PROCESS=customer-tracing-marketplace VARS='{"reportID":"R-1"}'` | `python workers/start_process.py customer-tracing-marketplace --var reportID=R-1` | start a process instance |
 | `make decrypt` | `sops decrypt --output workers/credentials.env workers/credentials.enc.env` | decrypt the cloud credentials |
 
 A single package can still be run on its own, e.g. `python workers/incident/main.py`.
+
+The local MongoDB is available at `mongodb://localhost:27017` from the host,
+including workers running outside Docker. Containers on the Compose network,
+including Camunda, can reach it at `mongodb://mongodb:27017`.
 
 Example local session:
 

@@ -8,11 +8,20 @@
 #   REST API:          http://localhost:8080/v2   (no auth, see application-h2.yaml)
 #   Operate/Tasklist:  http://localhost:8080      (login demo / demo)
 #   gRPC:              localhost:26500
+#   MongoDB:           localhost:27017
 #
 # Start with `make up` (or `python workers/dev.py up`), stop with `make down`.
 name: daesd-camunda
 
 services:
+  mongodb:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    restart: on-failure
+
   camunda-data-init:
     image: camunda/camunda:8.9.31
     user: "0:0"
@@ -46,3 +55,4 @@ services:
 volumes:
   camunda:
   camunda-data:
+  mongodb-data:
