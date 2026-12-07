@@ -1,0 +1,4 @@
+# sops-encrypted files: never let git rewrite line endings, or the MAC check fails.
+*.enc.env -text
+.sops.yaml text eol=lf
+*.sh text eol=lf

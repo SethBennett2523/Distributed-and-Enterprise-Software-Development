@@ -67,18 +67,12 @@ Icon?
 *#*#
 **.old
 
-# Script backup and utility files
-*_backup*
-*_clean*
-*backup*
-*clean*
-# Files with specific naming patterns
-*_NEW*
-*_OLD*
-*_backup*
-*_clean*
-*README_NEW*
-*README_OLD*
+# Backup copies (e.g. notes_backup.md, README_OLD.md). Kept narrow on purpose:
+# the old *clean* / *backup* patterns silently ignored files like cleanup.py.
+*_backup
+*_backup.*
+*_NEW.*
+*_OLD.*
 
 
 # Log files
@@ -182,6 +176,11 @@ venv/
 pip-log.txt
 pip-delete-this-directory.txt
 
+# Nix / direnv
+.direnv/
+result
+result-*
+
 # ================================
 # Personal/Sensitive Files
 # ================================
@@ -191,6 +190,12 @@ personal/
 private/
 secrets/
 workers/credentials.env
+# Any other env file under workers/ (only the template and the secret-free local profile are committed).
+# The sops-encrypted workers/credentials.enc.env is safe to commit.
+workers/*.env
+!workers/*.env.example
+!workers/local.env
+!workers/credentials.enc.env
 *.key
 *.pem
 *.p12
