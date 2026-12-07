@@ -12,6 +12,7 @@
 keys:
   - &seth ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICtRdSGsf9kdFCSTifgSlv+4w4i8uaX5cx4zd8USINrK # Seth, laptop (~/.ssh/id_ed25519)
   - &josh ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIbqEGpwymKibe5MvxDXkGBNTFTQs6hW64KfksG3Z7WK # Josh, macbook (idk its the key you sent me)
+  - &ethan ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINsknHKZ6zRG3BcggKPSc677tck+meaaCsGCQOemirwS
   # - &name ssh-ed25519 AAAA...   # Name, device
   # - &name2 age1...             # Name, device
 
@@ -21,5 +22,6 @@ creation_rules:
       - age:
           - *seth
           - *josh
+          - *ethan
           # - *name
           # - *name2
