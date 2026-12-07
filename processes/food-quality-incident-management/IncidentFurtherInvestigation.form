@@ -1,0 +1,32 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentFurtherInvestigation",
+  "components": [
+    {
+      "label": "Outstanding actions and further investigation",
+      "type": "textarea",
+      "key": "furtherInvestigationNotes",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_de17d5bf",
+        "columns": null
+      },
+      "id": "Field_de17d5bf"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_7407055f",
+        "columns": null
+      },
+      "id": "Field_7407055f"
+    }
+  ],
+  "type": "default"
+}

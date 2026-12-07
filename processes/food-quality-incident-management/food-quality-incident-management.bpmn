@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="64767e4" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="64767e4" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_12dua3q">
     <bpmn:participant id="Participant_1xwpo8r" name="Producer" processRef="food-quality-incident-producer" />
     <bpmn:participant id="Participant_1ekj9f0" name="Food Marketplace" processRef="food-quality-incident-marketplace" />
-    <bpmn:messageFlow id="Flow_0who91t" sourceRef="Activity_131h52t" targetRef="Activity_07hcp7h" />
-    <bpmn:messageFlow id="Flow_1gixn7w" sourceRef="Activity_1vksfcn" targetRef="Activity_13a343z" />
+    <bpmn:messageFlow id="Flow_0who91t" sourceRef="Activity_131h52t" targetRef="Event_0xso0dl" />
+    <bpmn:messageFlow id="Flow_1gixn7w" sourceRef="Activity_1vksfcn" targetRef="Event_0h83lx7" />
     <bpmn:messageFlow id="Flow_0grveuh" sourceRef="Activity_04ppl4v" targetRef="Activity_03e8ai4" />
-    <bpmn:messageFlow id="Flow_0q0pki1" sourceRef="Activity_1a0agvn" targetRef="Activity_0vxdh16" />
+    <bpmn:messageFlow id="Flow_0q0pki1" sourceRef="Activity_1a0agvn" targetRef="Event_1al6exh" />
   </bpmn:collaboration>
   <bpmn:process id="food-quality-incident-producer" name="Food Quality Incident Management" isExecutable="true">
     <bpmn:sendTask id="Activity_131h52t" name="Report Food Quality Incident">
@@ -16,10 +16,14 @@
       <bpmn:incoming>Flow_1dd5z30</bpmn:incoming>
       <bpmn:outgoing>Flow_0i7pm6s</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:task id="Activity_0vxdh16" name="Receive Suspension Notification">
+    <bpmn:userTask id="Activity_0vxdh16" name="Acknowledge Suspension Notification">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentAcknowledgeSuspension" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0qnbt11</bpmn:incoming>
       <bpmn:outgoing>Flow_12gzhsi</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:userTask>
     <bpmn:endEvent id="Event_1rh0pax" name="End">
       <bpmn:incoming>Flow_0i7pm6s</bpmn:incoming>
     </bpmn:endEvent>
@@ -28,6 +32,7 @@
     </bpmn:endEvent>
     <bpmn:startEvent id="Event_1al6exh" name="Start">
       <bpmn:outgoing>Flow_0qnbt11</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_SuspensionNotice" messageRef="Message_SuspensionNotice" />
     </bpmn:startEvent>
     <bpmn:endEvent id="Event_0dlnzto" name="End">
       <bpmn:incoming>Flow_1le8fep</bpmn:incoming>
@@ -39,15 +44,20 @@
       <bpmn:incoming>Flow_02wu43q</bpmn:incoming>
       <bpmn:outgoing>Flow_1le8fep</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:receiveTask id="Activity_13a343z" name="Receive Investigation Request" messageRef="Message_3t35hkb">
+    <bpmn:userTask id="Activity_13a343z" name="Provide Investigation Findings">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentProducerFinding" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1pcip7c</bpmn:incoming>
       <bpmn:outgoing>Flow_02wu43q</bpmn:outgoing>
-    </bpmn:receiveTask>
+    </bpmn:userTask>
     <bpmn:startEvent id="StartEvent_1" name="Start">
       <bpmn:outgoing>Flow_1dd5z30</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:startEvent id="Event_0h83lx7" name="Start">
       <bpmn:outgoing>Flow_1pcip7c</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_InvestigationRequest" messageRef="Message_3t35hkb" />
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1dd5z30" sourceRef="StartEvent_1" targetRef="Activity_131h52t" />
     <bpmn:sequenceFlow id="Flow_0i7pm6s" sourceRef="Activity_131h52t" targetRef="Event_1rh0pax" />
@@ -57,7 +67,7 @@
     <bpmn:sequenceFlow id="Flow_02wu43q" sourceRef="Activity_13a343z" targetRef="Activity_04ppl4v" />
     <bpmn:sequenceFlow id="Flow_1pcip7c" sourceRef="Event_0h83lx7" targetRef="Activity_13a343z" />
   </bpmn:process>
-  <bpmn:process id="food-quality-incident-marketplace" isExecutable="false">
+  <bpmn:process id="food-quality-incident-marketplace" isExecutable="true">
     <bpmn:laneSet id="LaneSet_17pjbf5">
       <bpmn:lane id="Lane_0wgznmq" name="Marketplace Administrator">
         <bpmn:flowNodeRef>Gateway_16lenmd</bpmn:flowNodeRef>
@@ -114,6 +124,7 @@
     <bpmn:userTask id="Activity_1l4kabe" name="Escalate Incident for Manual Review">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentManualReview" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_07u0d6q</bpmn:incoming>
       <bpmn:outgoing>Flow_0zdn83p</bpmn:outgoing>
@@ -121,6 +132,7 @@
     <bpmn:userTask id="Activity_0gere11" name="Record Available Evidence">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentAvailableEvidence" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0bkfgti</bpmn:incoming>
       <bpmn:outgoing>Flow_0e6gs2z</bpmn:outgoing>
@@ -128,6 +140,7 @@
     <bpmn:userTask id="Activity_0u1bxyl" name="Escalate Missing Investigation Response">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentMissingResponse" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_11yfc4s</bpmn:incoming>
       <bpmn:outgoing>Flow_18pphwc</bpmn:outgoing>
@@ -140,16 +153,21 @@
     <bpmn:userTask id="Activity_1a54rnb" name="Investigate Unidentified Product">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentIdentifyProduct" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0lb275d</bpmn:incoming>
       <bpmn:outgoing>Flow_1yoo1yg</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:sendTask id="Activity_1qrsebm" name="Report Food Quality Incident">
+    <bpmn:serviceTask id="Activity_1qrsebm" name="Validate Incident Report">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="ValidateIncidentReport" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1nqhgzj</bpmn:incoming>
       <bpmn:outgoing>Flow_0sex3z4</bpmn:outgoing>
-    </bpmn:sendTask>
+    </bpmn:serviceTask>
     <bpmn:startEvent id="Event_0xso0dl" name="Start">
       <bpmn:outgoing>Flow_1nqhgzj</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_IncidentReported" messageRef="Message_IncidentReported" />
     </bpmn:startEvent>
     <bpmn:sendTask id="Activity_1vksfcn" name="Request Producer Investigation">
       <bpmn:extensionElements>
@@ -158,11 +176,14 @@
       <bpmn:incoming>Flow_0lpdh5v</bpmn:incoming>
       <bpmn:outgoing>Flow_1vli4c2</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:receiveTask id="Activity_03e8ai4" name="Receive Investigation Findings" messageRef="Message_3t35hkb">
+    <bpmn:receiveTask id="Activity_03e8ai4" name="Receive Investigation Findings" messageRef="Message_InvestigationFinding">
       <bpmn:incoming>Flow_1vli4c2</bpmn:incoming>
       <bpmn:outgoing>Flow_1no4noa</bpmn:outgoing>
     </bpmn:receiveTask>
     <bpmn:serviceTask id="Activity_1yew9wo" name="Record Investigation Finding">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="RecordInvestigationFinding" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1no4noa</bpmn:incoming>
       <bpmn:outgoing>Flow_0bypqio</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -177,31 +198,46 @@
       <bpmn:outgoing>Flow_1kojz5z</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="Activity_1vi7tek" name="Identify Responsible Producer">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="IdentifyProducer" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1kojz5z</bpmn:incoming>
       <bpmn:outgoing>Flow_0lpdh5v</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:endEvent id="Event_1k6a3jk" name="Pending Resolution">
       <bpmn:incoming>Flow_0i86rzz</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Activity_0xrvpum" name="Record Pending Identification">
+    <bpmn:serviceTask id="Activity_0xrvpum" name="Record Pending Identification">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="RecordPendingIdentification" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1xvmf33</bpmn:incoming>
       <bpmn:outgoing>Flow_0i86rzz</bpmn:outgoing>
-    </bpmn:task>
+    </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_1t04qhy" name="Suspend Product from Sale">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="SuspendProduct" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0kvofr8</bpmn:incoming>
       <bpmn:outgoing>Flow_0mvrqyp</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_121w49z" name="Record Suspension Decision">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="RecordSuspensionDecision" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0mvrqyp</bpmn:incoming>
       <bpmn:outgoing>Flow_1qb3qxy</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sendTask id="Activity_1a0agvn" name="Notify Producer of Suspension">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="NotifyProducerSuspension" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1qb3qxy</bpmn:incoming>
       <bpmn:outgoing>Flow_16l29kf</bpmn:outgoing>
     </bpmn:sendTask>
     <bpmn:callActivity id="Activity_17tn850" name="Initiate Customer Traceability">
       <bpmn:extensionElements>
-        <zeebe:calledElement propagateAllChildVariables="false" />
+        <zeebe:calledElement processId="customer-tracing-marketplace" propagateAllChildVariables="true" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_16l29kf</bpmn:incoming>
       <bpmn:outgoing>Flow_1s57en8</bpmn:outgoing>
@@ -209,11 +245,15 @@
     <bpmn:userTask id="Activity_0fmit71" name="Approve Incident Closure">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentApproveClosure" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_18uzwl2</bpmn:incoming>
       <bpmn:outgoing>Flow_1sy6m72</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="Activity_15rmgiz" name="Update Incident Status">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="UpdateIncidentStatus" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1sy6m72</bpmn:incoming>
       <bpmn:outgoing>Flow_0artk0l</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -228,6 +268,7 @@
     <bpmn:userTask id="Activity_13heqle" name="Assess Incident Risk">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentAssessRisk" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1w640qe</bpmn:incoming>
       <bpmn:outgoing>Flow_00amuhn</bpmn:outgoing>
@@ -238,12 +279,16 @@
       <bpmn:outgoing>Flow_0xq5jk7</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="Activity_1knnoav" name="Record No Confirmed Risk">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="RecordNoConfirmedRisk" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_01y63iq</bpmn:incoming>
       <bpmn:outgoing>Flow_0kr9vxa</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:userTask id="Activity_131mjlp" name="Authorise Product Suspension">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentAuthoriseSuspension" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0xq5jk7</bpmn:incoming>
       <bpmn:outgoing>Flow_0kvofr8</bpmn:outgoing>
@@ -251,6 +296,7 @@
     <bpmn:userTask id="Activity_0e12dlc" name="Review Incident Resolution">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentReviewResolution" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1mmtky1</bpmn:incoming>
       <bpmn:outgoing>Flow_1uqnf8h</bpmn:outgoing>
@@ -258,11 +304,15 @@
     <bpmn:userTask id="Activity_0lv2z24" name="Request Further Investigation">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="IncidentFurtherInvestigation" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0enxpae</bpmn:incoming>
       <bpmn:outgoing>Flow_0keh82a</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="Activity_12de4ul" name="Record Outstanding Actions">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="RecordOutstandingActions" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0keh82a</bpmn:incoming>
       <bpmn:outgoing>Flow_1x2sglj</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -274,37 +324,58 @@
     <bpmn:endEvent id="Event_00ojfw3" name="Further Investigation Pending">
       <bpmn:incoming>Flow_1x2sglj</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:receiveTask id="Activity_07hcp7h" name="Register Food Quality Incident">
+    <bpmn:serviceTask id="Activity_07hcp7h" name="Register Food Quality Incident">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="RegisterIncident" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0sex3z4</bpmn:incoming>
       <bpmn:outgoing>Flow_103nyqg</bpmn:outgoing>
-    </bpmn:receiveTask>
+    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_1y9kbjv" name="Product Identified?">
       <bpmn:incoming>Flow_1phs4ij</bpmn:incoming>
       <bpmn:outgoing>Flow_0lb275d</bpmn:outgoing>
       <bpmn:outgoing>Flow_1ywiskx</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="Activity_03cb58b" name="Identify Affected Product">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="IdentifyAffectedProduct" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_15hie0h</bpmn:incoming>
       <bpmn:outgoing>Flow_1phs4ij</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_1ps39f4" name="Create Incident Record">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="CreateIncidentRecord" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_103nyqg</bpmn:incoming>
       <bpmn:outgoing>Flow_15hie0h</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:boundaryEvent id="Event_1ucfvnj" name="Timeout2D" attachedToRef="Activity_03e8ai4">
       <bpmn:outgoing>Flow_11yfc4s</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="TimerEventDefinition_1qfng5n" />
+      <bpmn:timerEventDefinition id="TimerEventDefinition_1qfng5n">
+        <bpmn:timeDuration>P2D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:sequenceFlow id="Flow_18pphwc" sourceRef="Activity_0u1bxyl" targetRef="Gateway_16lenmd" />
-    <bpmn:sequenceFlow id="Flow_07u0d6q" name="No" sourceRef="Gateway_16lenmd" targetRef="Activity_1l4kabe" />
-    <bpmn:sequenceFlow id="Flow_0bkfgti" name="Yes" sourceRef="Gateway_16lenmd" targetRef="Activity_0gere11" />
+    <bpmn:sequenceFlow id="Flow_07u0d6q" name="No" sourceRef="Gateway_16lenmd" targetRef="Activity_1l4kabe">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(sufficientEvidence)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0bkfgti" name="Yes" sourceRef="Gateway_16lenmd" targetRef="Activity_0gere11">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=sufficientEvidence</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0zdn83p" sourceRef="Activity_1l4kabe" targetRef="Event_1b6bsfc" />
     <bpmn:sequenceFlow id="Flow_0e6gs2z" sourceRef="Activity_0gere11" targetRef="Gateway_0mpyb5e" />
     <bpmn:sequenceFlow id="Flow_11yfc4s" sourceRef="Event_1ucfvnj" targetRef="Activity_0u1bxyl" />
     <bpmn:sequenceFlow id="Flow_1yoo1yg" sourceRef="Activity_1a54rnb" targetRef="Gateway_12piig0" />
-    <bpmn:sequenceFlow id="Flow_1uteoj4" name="Yes" sourceRef="Gateway_12piig0" targetRef="Gateway_0y0t9rd" />
-    <bpmn:sequenceFlow id="Flow_1xvmf33" name="No" sourceRef="Gateway_12piig0" targetRef="Activity_0xrvpum" />
-    <bpmn:sequenceFlow id="Flow_0lb275d" sourceRef="Gateway_1y9kbjv" targetRef="Activity_1a54rnb" />
+    <bpmn:sequenceFlow id="Flow_1uteoj4" name="Yes" sourceRef="Gateway_12piig0" targetRef="Gateway_0y0t9rd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productIdentified</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1xvmf33" name="No" sourceRef="Gateway_12piig0" targetRef="Activity_0xrvpum">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(productIdentified)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0lb275d" name="No" sourceRef="Gateway_1y9kbjv" targetRef="Activity_1a54rnb">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(productIdentified)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1nqhgzj" sourceRef="Event_0xso0dl" targetRef="Activity_1qrsebm" />
     <bpmn:sequenceFlow id="Flow_0sex3z4" sourceRef="Activity_1qrsebm" targetRef="Activity_07hcp7h" />
     <bpmn:sequenceFlow id="Flow_0lpdh5v" sourceRef="Activity_1vi7tek" targetRef="Activity_1vksfcn" />
@@ -312,7 +383,9 @@
     <bpmn:sequenceFlow id="Flow_1no4noa" sourceRef="Activity_03e8ai4" targetRef="Activity_1yew9wo" />
     <bpmn:sequenceFlow id="Flow_0bypqio" sourceRef="Activity_1yew9wo" targetRef="Gateway_0mpyb5e" />
     <bpmn:sequenceFlow id="Flow_1w640qe" sourceRef="Gateway_0mpyb5e" targetRef="Activity_13heqle" />
-    <bpmn:sequenceFlow id="Flow_1ywiskx" sourceRef="Gateway_1y9kbjv" targetRef="Gateway_0y0t9rd" />
+    <bpmn:sequenceFlow id="Flow_1ywiskx" name="Yes" sourceRef="Gateway_1y9kbjv" targetRef="Gateway_0y0t9rd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=productIdentified</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1kojz5z" sourceRef="Gateway_0y0t9rd" targetRef="Activity_1vi7tek" />
     <bpmn:sequenceFlow id="Flow_0i86rzz" sourceRef="Activity_0xrvpum" targetRef="Event_1k6a3jk" />
     <bpmn:sequenceFlow id="Flow_0kvofr8" sourceRef="Activity_131mjlp" targetRef="Activity_1t04qhy" />
@@ -320,14 +393,22 @@
     <bpmn:sequenceFlow id="Flow_1qb3qxy" sourceRef="Activity_121w49z" targetRef="Activity_1a0agvn" />
     <bpmn:sequenceFlow id="Flow_16l29kf" sourceRef="Activity_1a0agvn" targetRef="Activity_17tn850" />
     <bpmn:sequenceFlow id="Flow_1s57en8" sourceRef="Activity_17tn850" targetRef="Gateway_0wrior5" />
-    <bpmn:sequenceFlow id="Flow_18uzwl2" name="Yes" sourceRef="Gateway_11lcpwv" targetRef="Activity_0fmit71" />
+    <bpmn:sequenceFlow id="Flow_18uzwl2" name="Yes" sourceRef="Gateway_11lcpwv" targetRef="Activity_0fmit71">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=readyForClosure</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1sy6m72" sourceRef="Activity_0fmit71" targetRef="Activity_15rmgiz" />
     <bpmn:sequenceFlow id="Flow_0artk0l" sourceRef="Activity_15rmgiz" targetRef="Event_1a8tl4f" />
     <bpmn:sequenceFlow id="Flow_1uqnf8h" sourceRef="Activity_0e12dlc" targetRef="Gateway_11lcpwv" />
-    <bpmn:sequenceFlow id="Flow_0enxpae" name="No" sourceRef="Gateway_11lcpwv" targetRef="Activity_0lv2z24" />
+    <bpmn:sequenceFlow id="Flow_0enxpae" name="No" sourceRef="Gateway_11lcpwv" targetRef="Activity_0lv2z24">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(readyForClosure)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_00amuhn" sourceRef="Activity_13heqle" targetRef="Gateway_1c9wb15" />
-    <bpmn:sequenceFlow id="Flow_01y63iq" name="No" sourceRef="Gateway_1c9wb15" targetRef="Activity_1knnoav" />
-    <bpmn:sequenceFlow id="Flow_0xq5jk7" name="Yes" sourceRef="Gateway_1c9wb15" targetRef="Activity_131mjlp" />
+    <bpmn:sequenceFlow id="Flow_01y63iq" name="No" sourceRef="Gateway_1c9wb15" targetRef="Activity_1knnoav">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=not(riskConfirmed)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0xq5jk7" name="Yes" sourceRef="Gateway_1c9wb15" targetRef="Activity_131mjlp">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=riskConfirmed</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0kr9vxa" sourceRef="Activity_1knnoav" targetRef="Gateway_0wrior5" />
     <bpmn:sequenceFlow id="Flow_1mmtky1" sourceRef="Gateway_0wrior5" targetRef="Activity_0e12dlc" />
     <bpmn:sequenceFlow id="Flow_0keh82a" sourceRef="Activity_0lv2z24" targetRef="Activity_12de4ul" />
@@ -336,11 +417,14 @@
     <bpmn:sequenceFlow id="Flow_1phs4ij" sourceRef="Activity_03cb58b" targetRef="Gateway_1y9kbjv" />
     <bpmn:sequenceFlow id="Flow_15hie0h" sourceRef="Activity_1ps39f4" targetRef="Activity_03cb58b" />
   </bpmn:process>
-  <bpmn:message id="Message_3t35hkb" name="RecInvReq">
+  <bpmn:message id="Message_3t35hkb" name="IncidentInvestigationRequest" />
+  <bpmn:message id="Message_IncidentReported" name="FoodQualityIncidentReported" />
+  <bpmn:message id="Message_InvestigationFinding" name="IncidentInvestigationFinding">
     <bpmn:extensionElements>
       <zeebe:subscription correlationKey="=reportID" />
     </bpmn:extensionElements>
   </bpmn:message>
+  <bpmn:message id="Message_SuspensionNotice" name="ProductSuspended" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_12dua3q">
       <bpmndi:BPMNShape id="Participant_1xwpo8r_di" bpmnElement="Participant_1xwpo8r" isHorizontal="true">
@@ -798,12 +882,14 @@
       <bpmndi:BPMNEdge id="Flow_0who91t_di" bpmnElement="Flow_0who91t">
         <di:waypoint x="360" y="210" />
         <di:waypoint x="360" y="305" />
-        <di:waypoint x="540" y="305" />
-        <di:waypoint x="540" y="400" />
+        <di:waypoint x="240" y="305" />
+        <di:waypoint x="240" y="422" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0q0pki1_di" bpmnElement="Flow_0q0pki1">
         <di:waypoint x="2340" y="560" />
-        <di:waypoint x="2340" y="220" />
+        <di:waypoint x="2340" y="235" />
+        <di:waypoint x="2200" y="235" />
+        <di:waypoint x="2200" y="198" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0grveuh_di" bpmnElement="Flow_0grveuh">
         <di:waypoint x="1520" y="210" />
@@ -813,9 +899,7 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1gixn7w_di" bpmnElement="Flow_1gixn7w">
         <di:waypoint x="1220" y="640" />
-        <di:waypoint x="1220" y="580" />
-        <di:waypoint x="1370" y="580" />
-        <di:waypoint x="1370" y="210" />
+        <di:waypoint x="1220" y="188" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

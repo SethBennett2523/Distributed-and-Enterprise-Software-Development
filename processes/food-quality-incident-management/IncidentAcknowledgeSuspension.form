@@ -1,0 +1,33 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentAcknowledgeSuspension",
+  "components": [
+    {
+      "label": "I acknowledge the product suspension",
+      "type": "checkbox",
+      "key": "suspensionAcknowledged",
+      "defaultValue": false,
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_b4903a77",
+        "columns": null
+      },
+      "id": "Field_b4903a77"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1e12b251",
+        "columns": null
+      },
+      "id": "Field_1e12b251"
+    }
+  ],
+  "type": "default"
+}

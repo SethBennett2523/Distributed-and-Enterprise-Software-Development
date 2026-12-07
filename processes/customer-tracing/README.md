@@ -1,13 +1,13 @@
 # Customer tracing demo
 
-The eight job types in `processes/customer-tracing.bpmn` are handled by
+The eight job types in `processes/customer-tracing/customer-tracing.bpmn` are handled by
 `workers/customer-tracing/workers.py`. This demo uses order and customer records
 supplied as process variables. `SendEmail` publishes a `RecallNotification` BPMN
 message to the simulated customer pool. It **does not send email**. A simulated
 customer can publish `CustomerResponse`; no real person is contacted.
 
 The BPMN uses the form IDs from the supplied Web Modeler export. The nine form
-files are now in `processes/`. Their local copies align the decision field keys
+files are in `processes/customer-tracing/`. Their local copies align the decision field keys
 with the BPMN and add a missing follow-up outcome field. This repository does
 not change forms already published in Camunda Web Modeler or the cluster; deploy
 the local form versions before running this BPMN version.
@@ -19,7 +19,7 @@ if needed) and either cloud credentials or local Camunda selected, deploy the
 forms before the process:
 
 ```bash
-workers/.venv/bin/python workers/deploy.py processes/*.form processes/customer-tracing.bpmn
+workers/.venv/bin/python workers/deploy.py processes/customer-tracing/*.form processes/customer-tracing/customer-tracing.bpmn
 workers/.venv/bin/python workers/customer-tracing/main.py
 ```
 
@@ -27,7 +27,7 @@ Leave the worker running. In another terminal, start a case:
 
 ```bash
 workers/.venv/bin/python workers/start_process.py customer-tracing-marketplace \
-  --vars "$(cat examples/customer-tracing-demo.json)"
+  --vars "$(cat processes/customer-tracing/demo.json)"
 ```
 
 For local Camunda, prefix each command with `CAMUNDA_ENV=local`. Change

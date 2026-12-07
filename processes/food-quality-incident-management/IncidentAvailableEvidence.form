@@ -1,0 +1,32 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentAvailableEvidence",
+  "components": [
+    {
+      "label": "Evidence available for risk assessment",
+      "type": "textarea",
+      "key": "availableEvidence",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_2ab66c87",
+        "columns": null
+      },
+      "id": "Field_2ab66c87"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_bf4d5997",
+        "columns": null
+      },
+      "id": "Field_bf4d5997"
+    }
+  ],
+  "type": "default"
+}

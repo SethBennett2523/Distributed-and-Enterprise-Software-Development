@@ -199,7 +199,7 @@ class BpmnContractTests(unittest.TestCase):
             "b": "http://www.omg.org/spec/BPMN/20100524/MODEL",
             "z": "http://camunda.org/schema/zeebe/1.0",
         }
-        root = ET.parse(ROOT / "processes" / "customer-tracing.bpmn").getroot()
+        root = ET.parse(ROOT / "processes" / "customer-tracing" / "customer-tracing.bpmn").getroot()
         processes = {p.get("id") for p in root.findall("b:process", ns)}
         self.assertEqual(processes, {"customer-tracing-marketplace", "customer-tracing-customer"})
         job_types = {
@@ -234,7 +234,7 @@ class BpmnContractTests(unittest.TestCase):
 
         linked_ids = {form.get("formId") for form in forms.values()}
         exports = {
-            form_id: json.loads((ROOT / "processes" / f"{form_id}.form").read_text())
+            form_id: json.loads((ROOT / "processes" / "customer-tracing" / f"{form_id}.form").read_text())
             for form_id in linked_ids
         }
         self.assertTrue(all(form["id"] == form_id for form_id, form in exports.items()))

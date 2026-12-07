@@ -1,0 +1,32 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentManualReview",
+  "components": [
+    {
+      "label": "Reason for manual review",
+      "type": "textarea",
+      "key": "manualReviewNotes",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_58acb635",
+        "columns": null
+      },
+      "id": "Field_58acb635"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_91ac289d",
+        "columns": null
+      },
+      "id": "Field_91ac289d"
+    }
+  ],
+  "type": "default"
+}

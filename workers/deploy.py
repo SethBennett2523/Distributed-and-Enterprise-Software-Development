@@ -1,7 +1,7 @@
 """Deploy the executable models in processes/ to the selected Camunda environment.
 
 Usage (from the repository root or workers/):
-    python workers/deploy.py                 # every .bpmn/.dmn/.form in processes/
+    python workers/deploy.py                 # every .bpmn/.dmn/.form below processes/
     python workers/deploy.py path/a.bpmn ... # specific files
 
 CAMUNDA_ENV=local|cloud selects the cluster (see camunda_config.py).
@@ -22,9 +22,10 @@ SUFFIXES = (".bpmn", ".dmn", ".form")
 
 
 def default_resources() -> list[Path]:
-    resources = (p for p in PROCESSES_DIR.iterdir() if p.suffix in SUFFIXES)
-    # Forms use the latest binding in BPMN, so deploy them before the models.
-    return sorted(resources, key=lambda p: (p.suffix != ".form", p.name))
+    resources = (p for p in PROCESSES_DIR.rglob("*") if p.is_file() and p.suffix in SUFFIXES)
+    # Each process folder's forms precede its BPMN. Customer tracing is first
+    # because the incident process calls it.
+    return sorted(resources, key=lambda p: (str(p.parent), p.suffix != ".form", p.name))
 
 
 def print_error(exc: ApiError) -> None:

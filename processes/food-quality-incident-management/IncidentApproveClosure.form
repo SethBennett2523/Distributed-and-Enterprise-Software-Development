@@ -1,0 +1,43 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentApproveClosure",
+  "components": [
+    {
+      "label": "I approve closing this incident",
+      "type": "checkbox",
+      "key": "closureApproved",
+      "defaultValue": false,
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_c35eb9da",
+        "columns": null
+      },
+      "id": "Field_c35eb9da"
+    },
+    {
+      "label": "Closure notes",
+      "type": "textarea",
+      "key": "closureNotes",
+      "layout": {
+        "row": "Row_ffa914e3",
+        "columns": null
+      },
+      "id": "Field_ffa914e3"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_cf913c28",
+        "columns": null
+      },
+      "id": "Field_cf913c28"
+    }
+  ],
+  "type": "default"
+}

@@ -1,0 +1,43 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentAuthoriseSuspension",
+  "components": [
+    {
+      "label": "I authorise suspending this product",
+      "type": "checkbox",
+      "key": "suspensionAuthorised",
+      "defaultValue": false,
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_18875d1c",
+        "columns": null
+      },
+      "id": "Field_18875d1c"
+    },
+    {
+      "label": "Reason for suspension",
+      "type": "textarea",
+      "key": "suspensionReason",
+      "layout": {
+        "row": "Row_62a28c5c",
+        "columns": null
+      },
+      "id": "Field_62a28c5c"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_e558352a",
+        "columns": null
+      },
+      "id": "Field_e558352a"
+    }
+  ],
+  "type": "default"
+}

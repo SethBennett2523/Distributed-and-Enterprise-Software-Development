@@ -1,0 +1,40 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentMissingResponse",
+  "components": [
+    {
+      "label": "Is there enough evidence to assess the incident without the producer response?",
+      "type": "checkbox",
+      "key": "sufficientEvidence",
+      "defaultValue": false,
+      "layout": {
+        "row": "Row_1eb09487",
+        "columns": null
+      },
+      "id": "Field_1eb09487"
+    },
+    {
+      "label": "Missing response notes",
+      "type": "textarea",
+      "key": "escalationNotes",
+      "layout": {
+        "row": "Row_c90e79f7",
+        "columns": null
+      },
+      "id": "Field_c90e79f7"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_7f30d645",
+        "columns": null
+      },
+      "id": "Field_7f30d645"
+    }
+  ],
+  "type": "default"
+}
