@@ -21,6 +21,21 @@ services:
     volumes:
       - mongodb-data:/data/db
     restart: on-failure
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mongodb-init:
+    image: mongo:8.0
+    command: ["bash", "/scripts/init-mongodb.sh"]
+    volumes:
+      - ./init-mongodb.sh:/scripts/init-mongodb.sh:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: "no"
 
   camunda-data-init:
     image: camunda/camunda:8.9.31
