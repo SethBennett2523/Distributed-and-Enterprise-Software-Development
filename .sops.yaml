@@ -1,0 +1,25 @@
+# sops configuration: who can decrypt workers/credentials.enc.env.
+# Only PUBLIC keys go here.
+#
+# To add your keys:
+#   1. Add an anchor line under "keys", with a label:
+#        - &name ssh-ed25519 AAAA...   # Name, device
+#      (from: cut -d' ' -f1-2 ~/.ssh/<key>.pub, or an age1... key from age-keygen -y)
+#   2. Add "- *name" under "age" in the creation rule below.
+#   3. Run: sops updatekeys workers/credentials.enc.env
+#      and commit both files. See docs/SECRETS.md.
+
+keys:
+  - &seth ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICtRdSGsf9kdFCSTifgSlv+4w4i8uaX5cx4zd8USINrK # Seth, laptop (~/.ssh/id_ed25519)
+  - &josh ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIbqEGpwymKibe5MvxDXkGBNTFTQs6hW64KfksG3Z7WK # Josh, macbook (idk its the key you sent me)
+  # - &name ssh-ed25519 AAAA...   # Name, device
+  # - &name2 age1...             # Name, device
+
+creation_rules:
+  - path_regex: (^|/)workers/credentials\.enc\.env$
+    key_groups:
+      - age:
+          - *seth
+          - *josh
+          # - *name
+          # - *name2

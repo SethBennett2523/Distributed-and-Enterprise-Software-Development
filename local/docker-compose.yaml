@@ -1,0 +1,48 @@
+# Local Camunda 8.9 for development. Not for production.
+#
+# Trimmed from Camunda's official "lightweight" compose file:
+# https://github.com/camunda/camunda-distributions/tree/main/docker-compose/versions/camunda-8.9
+# It runs only the orchestration cluster (Zeebe + Operate + Tasklist, H2 storage).
+# Connectors are left out because our processes do not use them.
+#
+#   REST API:          http://localhost:8080/v2   (no auth, see application-h2.yaml)
+#   Operate/Tasklist:  http://localhost:8080      (login demo / demo)
+#   gRPC:              localhost:26500
+#
+# Start with `make up` (or `python workers/dev.py up`), stop with `make down`.
+name: daesd-camunda
+
+services:
+  camunda-data-init:
+    image: camunda/camunda:8.9.31
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c", "chown -R 1001:1001 /usr/local/camunda/camunda-data && chmod 775 /usr/local/camunda/camunda-data"]
+    volumes:
+      - camunda-data:/usr/local/camunda/camunda-data
+    restart: "no"
+
+  orchestration:
+    image: camunda/camunda:8.9.31
+    container_name: daesd-orchestration
+    ports:
+      - "26500:26500"
+      - "9600:9600"
+      - "8080:8080"
+    mem_limit: 1g
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9600 && echo -e \"GET /actuator/health/status HTTP/1.1\r\nHost: localhost\r\n\r\n\" >&3 && head -n 1 <&3'"]
+      interval: 5s
+      retries: 30
+      start_period: 30s
+    volumes:
+      - camunda:/usr/local/camunda/data
+      - camunda-data:/usr/local/camunda/camunda-data
+      - ./application-h2.yaml:/usr/local/camunda/config/application.yaml:ro
+    depends_on:
+      camunda-data-init:
+        condition: service_completed_successfully
+
+volumes:
+  camunda:
+  camunda-data:

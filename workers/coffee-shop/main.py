@@ -1,6 +1,10 @@
 """Job workers for the coffee-shop example process."""
 
 import asyncio
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # workers/, for camunda_config
 
 from camunda_orchestration_sdk import CamundaAsyncClient
 
@@ -9,10 +13,10 @@ from workers import register_workers
 
 
 async def main() -> None:
-    load_camunda_environment()
+    profile = load_camunda_environment()
     async with CamundaAsyncClient() as client:
         register_workers(client)
-        print("Coffee-shop workers registered. Waiting for Camunda jobs...")
+        print(f"Coffee-shop workers registered. Waiting for Camunda jobs ({profile})...", flush=True)
         await client.run_workers()
 
 

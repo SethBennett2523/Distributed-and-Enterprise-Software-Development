@@ -1,4 +1,8 @@
 import asyncio
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # workers/, for camunda_config
 
 from camunda_orchestration_sdk import (
     CamundaAsyncClient,
