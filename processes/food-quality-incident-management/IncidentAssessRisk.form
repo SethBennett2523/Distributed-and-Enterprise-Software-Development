@@ -1,0 +1,64 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentAssessRisk",
+  "components": [
+    {
+      "label": "Customer safety risk confirmed",
+      "type": "checkbox",
+      "key": "riskConfirmed",
+      "defaultValue": false,
+      "layout": {
+        "row": "Row_f01d0b44",
+        "columns": null
+      },
+      "id": "Field_f01d0b44"
+    },
+    {
+      "label": "Severity",
+      "type": "select",
+      "key": "severity",
+      "values": [
+        {
+          "label": "Low",
+          "value": "LOW"
+        },
+        {
+          "label": "Medium",
+          "value": "MEDIUM"
+        },
+        {
+          "label": "High",
+          "value": "HIGH"
+        }
+      ],
+      "layout": {
+        "row": "Row_6f774091",
+        "columns": null
+      },
+      "id": "Field_6f774091"
+    },
+    {
+      "label": "Risk assessment notes",
+      "type": "textarea",
+      "key": "riskAssessmentNotes",
+      "layout": {
+        "row": "Row_59e30d8f",
+        "columns": null
+      },
+      "id": "Field_59e30d8f"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_bcaf9b2c",
+        "columns": null
+      },
+      "id": "Field_bcaf9b2c"
+    }
+  ],
+  "type": "default"
+}

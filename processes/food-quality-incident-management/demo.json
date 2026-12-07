@@ -1,0 +1,42 @@
+{
+  "reportID": "INC-DEMO-001",
+  "productID": "P-ALMOND-1",
+  "incidentDescription": "An undeclared almond ingredient was found in oat biscuits.",
+  "customerAction": "Do not eat the product. Contact the marketplace for advice.",
+  "reporter": "Producer",
+  "products": [
+    {
+      "productID": "P-ALMOND-1",
+      "name": "Oat biscuits",
+      "producerID": "PROD-001",
+      "availabilityStatus": "ACTIVE"
+    }
+  ],
+  "producers": [
+    {
+      "producerID": "PROD-001",
+      "name": "Example Bakery"
+    }
+  ],
+  "expectedOrderIDs": ["ORD-101", "ORD-102"],
+  "orders": [
+    {
+      "orderID": "ORD-101",
+      "customerID": "C-001",
+      "items": [{"productID": "P-ALMOND-1", "quantity": 1}]
+    },
+    {
+      "orderID": "ORD-102",
+      "customerID": "C-001",
+      "items": [{"productID": "P-ALMOND-1", "quantity": 2}]
+    }
+  ],
+  "customers": [
+    {
+      "customerID": "C-001",
+      "name": "Alex",
+      "email": "alex@example.test",
+      "demoResponseText": "I have stopped using the product."
+    }
+  ]
+}

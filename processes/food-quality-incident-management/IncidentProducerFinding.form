@@ -1,0 +1,53 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentProducerFinding",
+  "components": [
+    {
+      "label": "Investigation findings",
+      "type": "textarea",
+      "key": "findingSummary",
+      "validate": {
+        "required": true
+      },
+      "layout": {
+        "row": "Row_5f9d2621",
+        "columns": null
+      },
+      "id": "Field_5f9d2621"
+    },
+    {
+      "label": "Does the investigation confirm a customer safety risk?",
+      "type": "checkbox",
+      "key": "findingConfirmsRisk",
+      "defaultValue": false,
+      "layout": {
+        "row": "Row_d764b0b1",
+        "columns": null
+      },
+      "id": "Field_d764b0b1"
+    },
+    {
+      "label": "Supporting evidence",
+      "type": "textarea",
+      "key": "investigationEvidence",
+      "layout": {
+        "row": "Row_1fa9f046",
+        "columns": null
+      },
+      "id": "Field_1fa9f046"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_6d1c3999",
+        "columns": null
+      },
+      "id": "Field_6d1c3999"
+    }
+  ],
+  "type": "default"
+}

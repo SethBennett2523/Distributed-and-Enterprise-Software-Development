@@ -6,9 +6,9 @@ UWE Module
 The executable BPMN models live in `processes/` (`Diagrams/` keeps the documentation copies). `workers/` holds one Python package of job workers per process, all using `camunda-orchestration-sdk` 9.x (Camunda 8.9).
 
 ```text
-processes/                  deployable models (unique process IDs)
-  customer-tracing.bpmn          customer-tracing-marketplace, customer-tracing-customer
-  food-quality-incident-management.bpmn   food-quality-incident-producer (+ non-executable marketplace pool)
+processes/                  deployable models and forms, grouped by process
+  customer-tracing/         customer-tracing-marketplace, customer-tracing-customer
+  food-quality-incident-management/   producer and marketplace incident processes
 local/docker-compose.yaml   optional local Camunda 8.9
 workers/
   camunda_config.py         shared settings loader (CAMUNDA_ENV)
@@ -24,8 +24,12 @@ workers/
 `workers/coffee-shop/` is an example and will be removed once our own workers are complete.
 
 The customer tracing workers have a process-variable demo with simulated
-notifications and responses. See [docs/CUSTOMER-TRACING.md](docs/CUSTOMER-TRACING.md)
+notifications and responses. See [processes/customer-tracing/README.md](processes/customer-tracing/README.md)
 for the input contract, linked forms, and how to run it.
+
+The food quality incident process has a connected producer and marketplace
+demo. See [processes/food-quality-incident-management/README.md](processes/food-quality-incident-management/README.md)
+for its forms, worker inputs, and run steps.
 
 ### Environments
 

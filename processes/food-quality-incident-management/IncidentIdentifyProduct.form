@@ -1,0 +1,40 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "schemaVersion": 19,
+  "id": "IncidentIdentifyProduct",
+  "components": [
+    {
+      "label": "Affected product ID",
+      "type": "textfield",
+      "key": "productID",
+      "layout": {
+        "row": "Row_4a965a22",
+        "columns": null
+      },
+      "id": "Field_4a965a22"
+    },
+    {
+      "label": "Product identified",
+      "type": "checkbox",
+      "key": "productIdentified",
+      "defaultValue": false,
+      "layout": {
+        "row": "Row_e401367f",
+        "columns": null
+      },
+      "id": "Field_e401367f"
+    },
+    {
+      "label": "Complete task",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_3911934a",
+        "columns": null
+      },
+      "id": "Field_3911934a"
+    }
+  ],
+  "type": "default"
+}
