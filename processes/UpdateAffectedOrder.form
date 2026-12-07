@@ -1,0 +1,47 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "UpdateAffectedOrder",
+  "components": [
+    {
+      "label": "Order Number(s)",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1nj4qoo",
+        "columns": null
+      },
+      "id": "Field_17b856e",
+      "key": "orderIDsToUpdate",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Add or Remove",
+      "values": [
+        {
+          "label": "Add",
+          "value": "Add"
+        },
+        {
+          "label": "Remove",
+          "value": "Remove"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0aij2oc",
+        "columns": null
+      },
+      "id": "Field_1tzazhg",
+      "key": "orderUpdateAction",
+      "defaultValue": "Add"
+    }
+  ],
+  "type": "default"
+}

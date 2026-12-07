@@ -1,0 +1,33 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "CloseCaseByID",
+  "components": [
+    {
+      "label": "Order Number",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_02vsowr",
+        "columns": null
+      },
+      "id": "Field_1phhbj3",
+      "key": "textfield_g5l2rp"
+    },
+    {
+      "label": "Close Case",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_14s3lqx",
+        "columns": null
+      },
+      "id": "Field_15dwa0r"
+    }
+  ],
+  "type": "default"
+}

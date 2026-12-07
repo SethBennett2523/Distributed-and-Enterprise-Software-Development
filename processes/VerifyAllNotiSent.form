@@ -1,0 +1,26 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "VerifyAllNotiSent",
+  "components": [
+    {
+      "label": "Have all emails been sent?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1fff06g",
+        "columns": null
+      },
+      "id": "Field_0yxwyan",
+      "key": "checkbox_qwdi3t",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default"
+}

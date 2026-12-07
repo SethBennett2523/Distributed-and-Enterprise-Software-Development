@@ -22,7 +22,9 @@ SUFFIXES = (".bpmn", ".dmn", ".form")
 
 
 def default_resources() -> list[Path]:
-    return sorted(p for p in PROCESSES_DIR.iterdir() if p.suffix in SUFFIXES)
+    resources = (p for p in PROCESSES_DIR.iterdir() if p.suffix in SUFFIXES)
+    # Forms use the latest binding in BPMN, so deploy them before the models.
+    return sorted(resources, key=lambda p: (p.suffix != ".form", p.name))
 
 
 def print_error(exc: ApiError) -> None:
