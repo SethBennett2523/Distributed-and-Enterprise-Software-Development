@@ -1,0 +1,25 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "AlertReqResponse",
+  "components": [
+    {
+      "label": "Order Requires Customer response?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1o83agj",
+        "columns": null
+      },
+      "id": "Field_09qmtne",
+      "key": "requiresResponse",
+      "defaultValue": false
+    }
+  ],
+  "type": "default",
+  "versionTag": "1"
+}

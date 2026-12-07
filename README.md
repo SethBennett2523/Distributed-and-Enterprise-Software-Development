@@ -23,6 +23,10 @@ workers/
 
 `workers/coffee-shop/` is an example and will be removed once our own workers are complete.
 
+The customer tracing workers have a process-variable demo with simulated
+notifications and responses. See [docs/CUSTOMER-TRACING.md](docs/CUSTOMER-TRACING.md)
+for the input contract, linked forms, and how to run it.
+
 ### Environments
 
 Every script reads `CAMUNDA_ENV`:
