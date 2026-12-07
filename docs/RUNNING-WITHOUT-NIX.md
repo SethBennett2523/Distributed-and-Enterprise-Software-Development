@@ -1,7 +1,7 @@
 # Running the workers without Nix
 
 For markers and anyone who does not use the Nix dev shell. Works on macOS, Linux, and Windows with plain Python.
-<!-- Seriously though, just use Nix -->
+
 ## Requirements
 
 - Python 3.10 or newer (tested with 3.12 and 3.14)
