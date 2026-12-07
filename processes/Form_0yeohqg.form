@@ -1,0 +1,44 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "Form_0yeohqg",
+  "components": [
+    {
+      "label": "Notes from follow up ",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0f7abx8",
+        "columns": null
+      },
+      "id": "Field_1d0m5ea",
+      "key": "followUpNotes"
+    },
+    {
+      "label": "Customer contacted successfully?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0d9g2wj",
+        "columns": null
+      },
+      "id": "Field_0d9g2wj",
+      "key": "customerContacted",
+      "defaultValue": false
+    },
+    {
+      "label": "Confirm",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_12bed75",
+        "columns": null
+      },
+      "id": "Field_0jn6h9h"
+    }
+  ],
+  "type": "default"
+}

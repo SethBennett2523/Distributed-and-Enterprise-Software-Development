@@ -1,0 +1,33 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "ReviewCustomerResponse",
+  "components": [
+    {
+      "label": "Notes",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1spy6la",
+        "columns": null
+      },
+      "id": "Field_1igmui1",
+      "key": "textfield_az36e8"
+    },
+    {
+      "label": "Complete Review",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0mk62fc",
+        "columns": null
+      },
+      "id": "Field_0i86s6r"
+    }
+  ],
+  "type": "default"
+}

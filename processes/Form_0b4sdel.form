@@ -1,0 +1,40 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "64767e4"
+  },
+  "schemaVersion": 19,
+  "id": "Form_0b4sdel",
+  "components": [
+    {
+      "label": "Notification delivery outcome",
+      "values": [
+        {
+          "label": "Delivered",
+          "value": "DELIVERED"
+        },
+        {
+          "label": "Pending",
+          "value": "PENDING"
+        },
+        {
+          "label": "Failed",
+          "value": "FAILED"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0ag74ky",
+        "columns": null
+      },
+      "id": "Field_0rlk75v",
+      "key": "deliveryOutcome",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default"
+}

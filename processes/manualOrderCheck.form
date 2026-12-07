@@ -1,0 +1,33 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa1f04"
+  },
+  "schemaVersion": 19,
+  "id": "manualOrderCheck",
+  "components": [
+    {
+      "label": "Additional Notes for Order Check",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1ai3grw",
+        "columns": null
+      },
+      "id": "Field_02hd1x4",
+      "key": "tracingNotes"
+    },
+    {
+      "label": "I have completed the order check",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0qj0wa0",
+        "columns": null
+      },
+      "id": "Field_0r03tcd",
+      "key": "orderCheckComplete"
+    }
+  ],
+  "type": "default"
+}
