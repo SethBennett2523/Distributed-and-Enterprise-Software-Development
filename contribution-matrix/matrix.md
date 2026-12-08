@@ -16,7 +16,7 @@
 | Group member | Signature | Date |
 | --- | --- | --- |
 | Seth | | |
-| Josh | | |
+| Josh |Josh M | 08/12/2026 |
 | Ethan | | |
 | Erin | | |
 | Ava | | |
