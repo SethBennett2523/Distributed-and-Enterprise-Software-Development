@@ -386,3 +386,6 @@ benchmark-*.txt
 !Diagrams/**/*.bmp
 
 junk/
+
+# Locally edited marketplace records can contain personal data.
+local/catalog.local.json

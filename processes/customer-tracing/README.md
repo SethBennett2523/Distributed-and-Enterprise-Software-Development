@@ -6,6 +6,12 @@ supplied as process variables. `SendEmail` publishes a `RecallNotification` BPMN
 message to the simulated customer pool. It **does not send email**. A simulated
 customer can publish `CustomerResponse`; no real person is contacted.
 
+For a new local case, `workers/new_case.py tracing` loads the product, matching
+orders and customers from MongoDB before starting the process. Seed the sample
+catalogue with `make seed`, or load your own file with `workers/seed_catalog.py`.
+Direct calls to `workers/start_process.py` still accept the process variables
+described below.
+
 The BPMN uses the form IDs from the supplied Web Modeler export. The nine form
 files are in `processes/customer-tracing/`. Their local copies align the decision field keys
 with the BPMN and add a missing follow-up outcome field. This repository does
@@ -50,7 +56,8 @@ notification message ID.
 deduplicates contactable customers. `CheckOrders` flags missing customer contact
 records and any missing expected order ID. `LoadTemplateContent` prepares one
 notification per customer, listing all their affected orders. The send and log
-workers record `SIMULATED` attempts in process variables.
+workers record `SIMULATED` attempts in process variables. Local workers also save
+their outputs in MongoDB under `DaESD.CustomerTracing`.
 
 If order coverage fails, the `UpdateAffectedOrder` form accepts comma- or
 newline-separated `orderIDsToUpdate` and an `orderUpdateAction` of `Add` or

@@ -55,6 +55,17 @@ $env:CAMUNDA_ENV = "local"      # Windows PowerShell
 
 Stop it later with `docker compose -f local/docker-compose.yaml down`.
 
+To use the database-backed case intake, load the sample marketplace records
+after starting Docker:
+
+```bash
+python workers/seed_catalog.py
+```
+
+The sample product ID is `P-ALMOND-1`. To load your own products, producers,
+orders and customers, copy `local/catalog.demo.json` to
+`local/catalog.local.json`, edit it, and pass that path to `seed_catalog.py`.
+
 ## 3. Run
 
 From the repository root, with the virtual environment active (on Windows use `\` instead of `/` if you prefer):
@@ -65,6 +76,7 @@ From the repository root, with the virtual environment active (on Windows use `\
 | Run all job workers (Ctrl+C to stop) | `python workers/run_workers.py` |
 | Run one package's workers | `python workers/incident/main.py` |
 | Start a process instance | `python workers/start_process.py customer-tracing-marketplace --var reportID=R-1` |
+| Create a case from local MongoDB records | `python workers/new_case.py tracing` or `python workers/new_case.py incident` |
 
 Keep the workers running in one terminal and start instances from another. Progress is visible in Operate (<http://localhost:8080/operate> locally, or the cluster's Operate in the Camunda Console).
 

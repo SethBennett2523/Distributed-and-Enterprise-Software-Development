@@ -6,9 +6,14 @@ Camunda Forms are in this folder. The producer report starts the marketplace
 process by message. Investigation findings and suspension notices also use
 messages. A confirmed risk calls `customer-tracing-marketplace`.
 
-This is a process-variable demonstration. Product suspension changes only the
-`products` variable in the process instance. Messages notify simulated
+Workers use process variables for product and incident data. Local workers also
+save their results in MongoDB under `DaESD.IncidentManagement`. Messages notify simulated
 processes, and customer tracing does not send real email.
+
+For a new local case, `workers/new_case.py incident` reads the product,
+producer, matching orders and customers from MongoDB before starting the
+producer process. Run `make seed` first for the sample data, or load your own
+catalogue file with `workers/seed_catalog.py`.
 
 ## Run
 
@@ -16,7 +21,7 @@ From the repository root, first deploy all forms and both process diagrams.
 The cloud cluster is the default; set `CAMUNDA_ENV=local` on each command for
 local Camunda.
 The supplied incident diagram targets Camunda 8.10; the repository's local
-Docker stack is 8.9. Deployment to that local stack has not been verified.
+Docker stack is 8.9. Both incident processes have been deployed to that local stack.
 
 ```bash
 workers/.venv/bin/python workers/deploy.py
