@@ -10,6 +10,11 @@ Workers use process variables for product and incident data. Local workers also
 save their results in MongoDB under `DaESD.IncidentManagement`. Messages notify simulated
 processes, and customer tracing does not send real email.
 
+For a new local case, `workers/new_case.py incident` reads the product,
+producer, matching orders and customers from MongoDB before starting the
+producer process. Run `make seed` first for the sample data, or load your own
+catalogue file with `workers/seed_catalog.py`.
+
 ## Run
 
 From the repository root, first deploy all forms and both process diagrams.
