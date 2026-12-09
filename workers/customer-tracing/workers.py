@@ -176,7 +176,7 @@ async def customer_response(job: ConnectedJobContext) -> dict[str, object]:
     return {"responsePublished": True}
 
 
-def register_workers(client: CamundaAsyncClient) -> None:
+def register_workers(client: CamundaAsyncClient, record_writer=None) -> None:
     handlers = (
         ("IdentifyOrders", identify_orders),
         ("IdentifyAffectedCust", identify_affected_cust),
@@ -195,6 +195,6 @@ def register_workers(client: CamundaAsyncClient) -> None:
                 max_concurrent_jobs=5,
                 worker_name=f"customer-tracing-{job_type}",
             ),
-            callback=callback,
+            callback=record_writer(callback) if record_writer else callback,
             execution_strategy="async",
         )

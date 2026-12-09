@@ -50,7 +50,8 @@ notification message ID.
 deduplicates contactable customers. `CheckOrders` flags missing customer contact
 records and any missing expected order ID. `LoadTemplateContent` prepares one
 notification per customer, listing all their affected orders. The send and log
-workers record `SIMULATED` attempts in process variables.
+workers record `SIMULATED` attempts in process variables. Local workers also save
+their outputs in MongoDB under `DaESD.CustomerTracing`.
 
 If order coverage fails, the `UpdateAffectedOrder` form accepts comma- or
 newline-separated `orderIDsToUpdate` and an `orderUpdateAction` of `Add` or

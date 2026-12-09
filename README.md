@@ -67,6 +67,24 @@ The local MongoDB is available at `mongodb://localhost:27017` from the host,
 including workers running outside Docker. Containers on the Compose network,
 including Camunda, can reach it at `mongodb://mongodb:27017`.
 
+With `CAMUNDA_ENV=local`, each successful incident or customer tracing job saves its
+outputs to `DaESD.IncidentManagement` or `DaESD.CustomerTracing` before completing
+in Camunda. Each process instance has one document keyed by its Camunda instance
+key (a string). Related instances share a `reportID`. Human tasks can pause a run
+between writes. Workers use `MONGODB_URI` from `workers/local.env` or the shell.
+Refresh an existing Python environment with `python -m pip install -r workers/requirements.txt`.
+
+To inspect a case after running either demo, substitute its report ID below.
+
+```bash
+docker compose -f local/docker-compose.yaml exec mongodb mongosh DaESD
+```
+
+```javascript
+db.CustomerTracing.find({reportID: "INC-001"})
+db.IncidentManagement.find({reportID: "INC-DEMO-001"})
+```
+
 Example local session:
 
 ```bash
@@ -75,3 +93,27 @@ make deploy CAMUNDA_ENV=local
 make workers CAMUNDA_ENV=local          # leave running
 make start CAMUNDA_ENV=local PROCESS=customer-tracing-marketplace   # in a second terminal
 ```
+
+### Create a fresh local case
+
+Start Docker and deploy the workflows with `make up` and `make deploy CAMUNDA_ENV=local`.
+In one terminal, keep both worker packages running:
+
+```bash
+CAMUNDA_ENV=local workers/.venv/bin/python workers/run_workers.py incident customer-tracing
+```
+
+In another terminal, choose the intake for the workflow you want:
+
+```bash
+workers/.venv/bin/python workers/new_case.py incident
+# Or start customer tracing directly:
+workers/.venv/bin/python workers/new_case.py tracing
+```
+
+Enter the product, incident details and any affected orders at the prompts.
+Tracing requires an affected order. Reuse a customer ID for multiple orders
+belonging to the same customer. Each submission gets a fresh report ID.
+The command starts Camunda and waits for the worker-written incident record
+or affected orders to appear in MongoDB, then prints the saved document.
+Continue human decisions in the local Camunda Tasklist.

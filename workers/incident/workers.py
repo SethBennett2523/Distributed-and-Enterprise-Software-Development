@@ -122,7 +122,7 @@ OPERATIONS = {
 }
 
 
-def register_workers(client: CamundaAsyncClient) -> None:
+def register_workers(client: CamundaAsyncClient, record_writer=None) -> None:
     handlers = {
         "ReportIncident": report_incident,
         "ProvideFinding": provide_finding,
@@ -138,6 +138,6 @@ def register_workers(client: CamundaAsyncClient) -> None:
                 max_concurrent_jobs=5,
                 worker_name=f"incident-{job_type}",
             ),
-            callback=callback,
+            callback=record_writer(callback) if record_writer else callback,
             execution_strategy="async",
         )
