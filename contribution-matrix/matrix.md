@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | Seth | Seth | 09/12/2026 |
 | Josh |Josh M | 08/12/2026 |
-| Ethan | | |
+| Ethan | Ethan C | 10/12/2026 |
 | Erin |Erin | 09/12/2026|
 | Ava |Ava Abtin| 09/12/2026 |
 
